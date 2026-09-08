@@ -1,7 +1,12 @@
+local vault_path = vim.fn.expand("~/Desktop/obsidian/works")
+
 return {
 	"epwalsh/obsidian.nvim",
 	version = "*", -- 最新のリリースを使用
 	lazy = true,
+	cond = function()
+		return vim.fn.isdirectory(vault_path) == 1
+	end,
 	-- -- Valut 内の Markdown ファイルを開いた時のみプラグインをロードする
 	event = {
 		"BufReadPre " .. vim.fn.expand("~") .. "/Desktop/obsidian/**.md",
@@ -33,7 +38,7 @@ return {
 		workspaces = {
 			{
 				name = "works",
-				path = "~/Desktop/obsidian/works", -- 作成したVaultのパスを指定
+				path = vault_path, -- 作成したVaultのパスを指定
 			},
 		},
 
