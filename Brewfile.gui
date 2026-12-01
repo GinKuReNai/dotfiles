@@ -1,0 +1,4 @@
+cask "clipy"
+cask "iterm2"
+cask "karabiner-elements"
+cask "visual-studio-code"
